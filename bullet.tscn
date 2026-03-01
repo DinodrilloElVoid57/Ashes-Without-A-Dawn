@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b1huldb0nk1xp"]
+
+[ext_resource type="Texture2D" uid="uid://68eohmxgpqhr" path="res://fireball.png" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://b3unsfxw5i3wp" path="res://bullet.gd" id="1_v8qja"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
+size = Vector2(216, 80)
+
+[node name="Node2D" type="Node2D" unique_id=1363532683]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=620187871]
+physics_interpolation_mode = 2
+position = Vector2(-25, -13)
+script = ExtResource("1_v8qja")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1359989959]
+position = Vector2(-29, 30)
+shape = SubResource("RectangleShape2D_v8qja")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1786936209]
+position = Vector2(-45.5, 3)
+scale = Vector2(0.26399, 0.28953376)
+texture = ExtResource("1_v7oki")

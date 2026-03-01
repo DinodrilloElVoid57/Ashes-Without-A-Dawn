@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://gwj0e130y51"]
+
+[ext_resource type="Texture2D" uid="uid://but6du4vpj8sx" path="res://room1.png" id="1_cuyf0"]
+[ext_resource type="Script" uid="uid://b5an4xih8m3u4" path="res://primera_sala.gd" id="1_ua4cc"]
+[ext_resource type="Script" uid="uid://sxo8ey6kg7w7" path="res://movimiento.gd" id="3_lx5oa"]
+[ext_resource type="Texture2D" uid="uid://coxiphug4x87p" path="res://sprites/down.png" id="4_lx5oa"]
+[ext_resource type="Script" uid="uid://dreg43h5ebnkq" path="res://sprite_2d.gd" id="5_s0hsw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f8jr0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ww6l3"]
+size = Vector2(138.5, 78.5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lx5oa"]
+radius = 37.0
+height = 106.0
+
+[node name="juego" type="Node2D" unique_id=173681148]
+position = Vector2(581, 330)
+script = ExtResource("1_ua4cc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=289123847]
+texture = ExtResource("1_cuyf0")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=800790466]
+position = Vector2(-616, -202)
+disable_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_f8jr0")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1000727292]
+position = Vector2(13, 9)
+polygon = PackedVector2Array(278, 224, 415, 228, 413, 65, 823, 69, 819, 139, 952, 139, 956, 393, 696, 397, 692, 519, 1062, 513, 1066, -123, 151, -121, 157, 521, 556, 522, 559, 412, 267, 409)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=733725311]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=374352641]
+position = Vector2(8.75, 276.25)
+shape = SubResource("RectangleShape2D_ww6l3")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=972964440]
+script = ExtResource("3_lx5oa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1784412790]
+shape = SubResource("CapsuleShape2D_lx5oa")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1249528480]
+position = Vector2(-1, -2.0000005)
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("4_lx5oa")
+script = ExtResource("5_s0hsw")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
